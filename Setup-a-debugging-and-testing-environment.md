@@ -1,9 +1,9 @@
 # Setup a debugging and testing environment
-To debug any code you create, you will have to have PHP 7.4, any version of PostgreSQL, any version of Git, and any version of the GitHub CLI.
+To debug any code you create, you will have to have PHP 7.4 and any version of PostgreSQL. Highly recccomended are: any version of Git, and any version of the GitHub CLI, and Composer. A code editor is also nice; I recommend Visual Studio Code.
 
 Make sure you follow each step in order! If you skip any or go out of order, many commands will not work!
 
-## Prerequisites
+## Install prerequisites
 ### Linux
 None!
 ### Mac
@@ -32,7 +32,6 @@ First off, this will wipe all your data, so you might not want to do this. But i
 ```bash
 shell
 ```
-
 3. If you are on a rooted Google OnHub, type
 ```bash
 passwd chronos
@@ -42,7 +41,6 @@ enter a password twice (input may be hidden), type
 su - chronos
 ```
 and enter your password a third time.
-
 4. Type
 ```bash
 curl -Ls git.io/vddgY | bash
@@ -63,5 +61,49 @@ sudo apt install hhvm
 brew install php@7.4
 ```
 ### Windows
+1. Go to [https://windows.php.net/downloads/releases/](https://windows.php.net/downloads/releases/)
+2. In the right column of the table, click on the link that starts with `php-7.4.##-nts-Win32-vc15-x64.zip` (where `##` can be any two digits) that is furthest down the list.
+3. When it downloads, right-click on it and choose `Extract all...`
+4. In the dialog box, set `C:\php\` as the output location.
+5. Open the Control Panel app
+6. Click `System and Security`
+7. Click `System`
+8. On the left, click `🛡️ Advanced system settings`
+9. Enter an administrator's password
+10. Click on the `Environment Variables...` button
+11. Under `System variables`, find and double-click on the `Path` entry (you may need to scroll to find it)
+12. Click `New`
+13. Enter `C:\PHP`
+14. Press `OK` three times
 ### Chromebook
+1. Press the `Ctrl`, `Alt`, and `T` keys simultaneously to open Crosh.
+2. Type
+```bash
+crew install php74
+```
 
+## Install PostgreSQL
+### Linux, Mac, and Windows
+1. Go to [https://www.enterprisedb.com/downloads/postgres-postgresql-downloads](https://www.enterprisedb.com/downloads/postgres-postgresql-downloads)
+2. Download the latest version for your operating system
+3. Run the installer. The only thing you should change is the `password for the database superuser`. Do not change anything else.
+4. If a Stack Builder setup wizard opens up, you may close it.
+5. Open the app `pgAdmin 4`
+6. Set a password
+7. On the left panel, open the `🖴 Servers` dropdown.
+8. Right click on the `🐘 PostgreSQL 13` dropdown and select `Create` then `Login/Group Role...`
+9. On the `General` tab, set `Name` to `mknzigyrzqkxrw`
+10. On the `Definition` tab, set `Password` to `459aca8d4ee638bbae583732c67b0fff3c015d37ede47f71098ca573446bd8db`
+11. On the `Privileges` tab, tick all the checkboxes
+12. Click `💾 Save`
+13. Right click on the `🐘 PostgreSQL 13` dropdown and select `Create` then `Database...`
+14. On the `General` tab, set `Database` to `d8rjlipok0f83m`
+17. Click `💾 Save` 
+18. Open the `🐘 PostgreSQL 13` dropdown, then the `🗄️ Databases` dropdown.
+19. Click `d8rjlipok0f83m`.
+### Chromebook
+1. Press the `Ctrl`, `Alt`, and `T` keys simultaneously to open Crosh.
+2. Type
+```bash
+crew install postgres
+```

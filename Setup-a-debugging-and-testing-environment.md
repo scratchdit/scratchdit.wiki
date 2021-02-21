@@ -1,5 +1,5 @@
 # Setup a debugging and testing environment
-To debug any code you create, you will have to have PHP 7.4 and any version of PostgreSQL. Highly recccomended are: any version of Git, and any version of the GitHub CLI, and Composer. A code editor is also nice; I recommend Visual Studio Code.
+To debug any code you create, you will have to have PHP 7.4 and any version of PostgreSQL. Highly recommended are: any version of Git, and any version of the GitHub CLI, and Composer. A code editor is also nice; I recommend Visual Studio Code.
 
 Make sure you follow each step in order! If you skip any or go out of order, many commands will not work!
 
@@ -91,16 +91,22 @@ crew install php74
 5. Open the app `pgAdmin 4`
 6. Set a password
 7. On the left panel, open the `🖴 Servers` dropdown.
-8. Right click on the `🐘 PostgreSQL 13` dropdown and select `Create` then `Login/Group Role...`
+8. Right-click on the `🐘 PostgreSQL 13` dropdown and select `Create` then `Login/Group Role...`
 9. On the `General` tab, set `Name` to `mknzigyrzqkxrw`
 10. On the `Definition` tab, set `Password` to `459aca8d4ee638bbae583732c67b0fff3c015d37ede47f71098ca573446bd8db`
 11. On the `Privileges` tab, tick all the checkboxes
 12. Click `💾 Save`
-13. Right click on the `🐘 PostgreSQL 13` dropdown and select `Create` then `Database...`
+13. Right-click on the `🐘 PostgreSQL 13` dropdown and select `Create` then `Database...`
 14. On the `General` tab, set `Database` to `d8rjlipok0f83m`
 17. Click `💾 Save` 
 18. Open the `🐘 PostgreSQL 13` dropdown, then the `🗄️ Databases` dropdown.
-19. Click `d8rjlipok0f83m`.
+19. [Download and save this file to your computer](https://1drv.ms/u/s!AvT1GWN3wdkGiYRmBTpLXwEjytuiVQ?e=pxKjfY)
+20. Back on pgAdmin 4, right-click on `d8rjlipok0f83m` in the left sidebar.
+21. Select `Restore...`
+22. Click the `···` next to `Filename`
+23. In the bottom right corner, change the `Format` from `backup` to `sql`
+24. Navigate to the saved file and select it
+25. Push the `📄 Select` button in the bottom right corner
 ### Chromebook
 1. Press the `Ctrl`, `Alt`, and `T` keys simultaneously to open Crosh.
 2. Type

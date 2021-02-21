@@ -141,3 +141,8 @@ brew install git
 ### Windows
 
 ### Chromebook
+1. Press the `Ctrl`, `Alt`, and `T` keys simultaneously to open Crosh.
+2. Type the following:
+```bash
+crew install git
+```

@@ -126,3 +126,18 @@ postgres d8rjlipok0f83m < "path_to_saved_file"
 Replace `path_to_saved_file` with the path to the file you saved in step 1.
 
 ## Install Git
+### Linux
+1. Press the `Ctrl`, `Alt`, and `T` keys simultaneously to open Terminal.
+2. Type the following:
+```bash
+apt-get install git
+```
+### Mac
+1. Open the Terminal app.
+2. Type the following:
+```bash
+brew install git
+```
+### Windows
+
+### Chromebook

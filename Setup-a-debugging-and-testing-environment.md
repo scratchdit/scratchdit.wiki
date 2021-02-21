@@ -70,12 +70,11 @@ brew install php@7.4
 6. Click `System and Security`
 7. Click `System`
 8. On the left, click `🛡️ Advanced system settings`
-9. Enter an administrator's password
-10. Click on the `Environment Variables...` button
-11. Under `System variables`, find and double-click on the `Path` entry (you may need to scroll to find it)
-12. Click `New`
-13. Enter `C:\PHP`
-14. Press `OK` three times
+9. Click on the `Environment Variables...` button
+10. Under `System variables`, find and double-click on the `Path` entry (you may need to scroll to find it)
+11. Click `New`
+12. Enter `C:\PHP`
+13. Press `OK` three times
 ### Chromebook
 1. Press the `Ctrl`, `Alt`, and `T` keys simultaneously to open Crosh.
 2. Type
@@ -131,18 +130,29 @@ Replace `path_to_saved_file` with the path to the file you saved in step 1.
 2. Type the following:
 ```bash
 apt-get install git
+git config ––global user.name “github_username”
+git config ––global user.email “email_address”
 ```
+Replace `github_username` and `email_address` with your username and email address that you use with GitHub.
 ### Mac
 1. Open the Terminal app.
 2. Type the following:
 ```bash
 brew install git
+git config ––global user.name “github_username”
+git config ––global user.email “email_address”
 ```
+Replace `github_username` and `email_address` with your username and email address that you use with GitHub.
 ### Windows
-
+1. [Go here](https://git-scm.com/download/win/)
+2. Run the installer when it downloads
+3. Open 
 ### Chromebook
 1. Press the `Ctrl`, `Alt`, and `T` keys simultaneously to open Crosh.
 2. Type the following:
 ```bash
 crew install git
+git config ––global user.name “github_username”
+git config ––global user.email “email_address”
 ```
+Replace `github_username` and `email_address` with your username and email address that you use with GitHub.

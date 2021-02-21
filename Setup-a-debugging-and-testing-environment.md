@@ -41,6 +41,7 @@ enter a password twice (input may be hidden), type
 su - chronos
 ```
 and enter your password a third time.
+
 4. Type
 ```bash
 curl -Ls git.io/vddgY | bash
@@ -88,28 +89,40 @@ crew install php74
 2. Download the latest version for your operating system
 3. Run the installer. The only thing you should change is the `password for the database superuser`. Do not change anything else.
 4. If a Stack Builder setup wizard opens up, you may close it.
-5. Open the app `pgAdmin 4`
-6. Set a password
-7. On the left panel, open the `🖴 Servers` dropdown.
-8. Right-click on the `🐘 PostgreSQL 13` dropdown and select `Create` then `Login/Group Role...`
-9. On the `General` tab, set `Name` to `mknzigyrzqkxrw`
-10. On the `Definition` tab, set `Password` to `459aca8d4ee638bbae583732c67b0fff3c015d37ede47f71098ca573446bd8db`
-11. On the `Privileges` tab, tick all the checkboxes
-12. Click `💾 Save`
-13. Right-click on the `🐘 PostgreSQL 13` dropdown and select `Create` then `Database...`
-14. On the `General` tab, set `Database` to `d8rjlipok0f83m`
-17. Click `💾 Save` 
-18. Open the `🐘 PostgreSQL 13` dropdown, then the `🗄️ Databases` dropdown.
-19. [Download and save this file to your computer](https://1drv.ms/u/s!AvT1GWN3wdkGiYRmBTpLXwEjytuiVQ?e=pxKjfY)
-20. Back on pgAdmin 4, right-click on `d8rjlipok0f83m` in the left sidebar.
-21. Select `Restore...`
-22. Click the `···` next to `Filename`
-23. In the bottom right corner, change the `Format` from `backup` to `sql`
-24. Navigate to the saved file and select it
-25. Push the `📄 Select` button in the bottom right corner
+5. Open the app `SQL Shell (psql)`
+6. Click enter until you are promoted for a password
+7. Enter the password you set during installation
+8. Type:
+```sql
+CREATE DATABASE d8rjlipok0f83m;
+CREATE ROLE mknzigyrzqkxrw WITH LOGIN SUPERUSER CREATEDB CREATEROLE INHERIT REPLICATION CONNECTION LIMIT -1 PASSWORD '459aca8d4ee638bbae583732c67b0fff3c015d37ede47f71098ca573446bd8db';
+GRANT ALL PRIVILEGES ON DATABASE d8rjlipok0f83m TO mknzigyrzqkxrw;
+```
+9. Close the shell window
+10. [Download and save this file to your computer](https://1drv.ms/u/s!AvT1GWN3wdkGiYRmBTpLXwEjytuiVQ?e=pxKjfY)
+11. Open the app `pgAdmin 4`
+12. Open the following dropdowns: `🖴 Servers (1)`, `🐘 PostgreSQL 13`, and `🗄️ Databases (2)` in the left sidebar.
+13. Right-click on `🗄️ d8rjlipok0f83m`.
+14. Select `Restore...`
+15. Click the `···` next to `Filename`
+16. In the bottom right corner, change the `Format` from `backup` to `sql`
+17. Navigate to the saved file and select it
+18. Push the `📄 Select` button in the bottom right corner
 ### Chromebook
-1. Press the `Ctrl`, `Alt`, and `T` keys simultaneously to open Crosh.
-2. Type
+1. [Download and save this file to your computer](https://1drv.ms/u/s!AvT1GWN3wdkGiYRmBTpLXwEjytuiVQ?e=pxKjfY)
+2. Press the `Ctrl`, `Alt`, and `T` keys simultaneously to open Crosh.
+3. Type
 ```bash
 crew install postgres
+pg_ctl -l logfile start
+createdb d8rjlipok0f83m
 ```
+```sql
+CREATE ROLE mknzigyrzqkxrw WITH LOGIN SUPERUSER CREATEDB CREATEROLE INHERIT REPLICATION CONNECTION LIMIT -1 PASSWORD '459aca8d4ee638bbae583732c67b0fff3c015d37ede47f71098ca573446bd8db';
+```
+```bash
+postgres d8rjlipok0f83m < "path_to_saved_file"
+```
+Replace `path_to_saved_file` with the path to the file you saved in step 1.
+
+## Install Git

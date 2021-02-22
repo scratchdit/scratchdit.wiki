@@ -3,7 +3,7 @@ To debug any code you create, you will have to have PHP 7.4 and any version of P
 
 Make sure you follow each step in order! If you skip any or go out of order, many commands will not work!
 
-## Install prerequisites
+## Prerequisites
 ### Linux
 None!
 ### Mac
@@ -17,42 +17,22 @@ You need Homebrew.
 ### Windows
 None!
 ### Chromebook
-You need to be in developer mode and have Chromebrew installed
-#### Enable developer mode
-First off, this will wipe all your data, so you might not want to do this. But it is the only way!
-1. Turn on your Chromebook.
-2. Press and hold the `Esc` key, refresh key, and the power button at the same time.
-3. When the `Chrome OS is missing or damaged. Please insert USB stick.` message shows up, press and hold the `Ctrl` and `D` keys at the same time.
-4. Press `Enter` if required.
-5. Wait for the device to restart and go through the Chromebook setup process.
-6. You will get a screen saying that OS verification is off. Keep in mind this screen will happen every single time you boot up. Simply press `Ctrl` and `D` to restart successfully.
-#### Install Chromebrew
-1. Press the `Ctrl`, `Alt`, and `T` keys simultaneously to open Crosh.
-2. Type
+You need to enable support for native Linux apps and install `gnome-keyring`.
+1. Open the `Settings` app
+2. Find and open `Linux (Beta)` on the sidebar
+3. Click `Turn on` under `Linux`
+4. Follow the instructions on screen to configure the Linux environment. Accepting the default values should be enough.
+5. In the terminal window that opens, type:
 ```bash
-shell
+sudo apt-get update
+sudo apt-get install -y gnome-keyring
 ```
-3. If you are on a rooted Google OnHub, type
-```bash
-passwd chronos
-```
-enter a password twice (input may be hidden), type
-```bash
-su - chronos
-```
-and enter your password a third time.
-
-4. Type
-```bash
-curl -Ls git.io/vddgY | bash
-```
-
-## Install PHP
+## PHP
 ### Linux
 1. Press the `Ctrl`, `Alt`, and `T` keys simultaneously to open Terminal.
 2. Type the following:
 ```shell
-sudo apt install php7.2-cli
+sudo apt install php7.4-cli
 sudo apt install hhvm
 ```
 ### Mac
@@ -76,13 +56,14 @@ brew install php@7.4
 12. Enter `C:\PHP`
 13. Press `OK` three times
 ### Chromebook
-1. Press the `Ctrl`, `Alt`, and `T` keys simultaneously to open Crosh.
-2. Type
-```bash
-crew install php74
+1. From the apps screen, open `Terminal`. It will be in the folder `Linux apps`
+2. Type the following:
+```shell
+sudo apt install php7.4-cli
+sudo apt install hhvm
 ```
 
-## Install PostgreSQL
+## PostgreSQL
 ### Linux, Mac, and Windows
 1. Go to [https://www.enterprisedb.com/downloads/postgres-postgresql-downloads](https://www.enterprisedb.com/downloads/postgres-postgresql-downloads)
 2. Download the latest version for your operating system
@@ -109,22 +90,56 @@ GRANT ALL PRIVILEGES ON DATABASE d8rjlipok0f83m TO mknzigyrzqkxrw;
 18. Push the `📄 Select` button in the bottom right corner
 ### Chromebook
 1. [Download and save this file to your computer](https://1drv.ms/u/s!AvT1GWN3wdkGiYRmBTpLXwEjytuiVQ?e=pxKjfY)
-2. Press the `Ctrl`, `Alt`, and `T` keys simultaneously to open Crosh.
+2. From the apps screen, open `Terminal`. It will be in the folder `Linux apps`
 3. Type
 ```bash
-crew install postgres
-pg_ctl -l logfile start
-createdb d8rjlipok0f83m
+sudo sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
+wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
+sudo apt-get update
+sudo apt-get install postgresql
+sudo -i -u postgres
+psql
 ```
 ```sql
+CREATE DATABASE d8rjlipok0f83m;
 CREATE ROLE mknzigyrzqkxrw WITH LOGIN SUPERUSER CREATEDB CREATEROLE INHERIT REPLICATION CONNECTION LIMIT -1 PASSWORD '459aca8d4ee638bbae583732c67b0fff3c015d37ede47f71098ca573446bd8db';
+GRANT ALL PRIVILEGES ON DATABASE d8rjlipok0f83m TO mknzigyrzqkxrw;
+\q
 ```
 ```bash
-postgres d8rjlipok0f83m < "path_to_saved_file"
+psql -d d8rjlipok0f83m < "path_to_saved_file"
 ```
 Replace `path_to_saved_file` with the path to the file you saved in step 1.
 
-## Install Git
+## Visual Studio Code
+While a code editor is not required, it certainly is very helpful! If you are going to install one, install it now to integrate it with Git. I will walk you through installing Visual Studio Code.
+### Linux, Mac, and Windows
+1. Go to [https://code.visualstudio.com/#alt-downloads](https://code.visualstudio.com/#alt-downloads)
+2. Select, download, and run the correct setup wizard for your installation.
+3. Open the app `Visual Studio Code`
+### Chromebook
+1. From the apps screen, open `Terminal`. It will be in the folder `Linux apps`.
+2. Type
+```bash
+dpkg --print-architecture
+```
+Rember the response for future reference.
+3. Go to [https://code.visualstudio.com/#alt-downloads](https://code.visualstudio.com/#alt-downloads)
+4. If the response to the last terminal command was `amd64`, then pick the `.deb` and `64 bit` variant of Visual Studio Code. If it was `arm64`, pick the `ARM 64` variant.
+5. Run the file downloaded.
+6. Open `Visual Studio Code` from your apps screen. It will be in the folder `Linux apps`.
+### VSCode Configuation
+Here is my reccomended configuration if you would like to help with this project.
+donjayamanne.githistory
+github.vscode-pull-request-github
+eamodio.gitlens
+olback.es6-css-minify
+dbaeumer.jshint
+davidanson.vscode-markdownlint
+bmewburn.vscode-intelephense-client
+felixfbecker.php-intellisense
+webhint.vscode-webhint
+## Git
 ### Linux
 1. Press the `Ctrl`, `Alt`, and `T` keys simultaneously to open Terminal.
 2. Type the following:
@@ -151,7 +166,7 @@ Replace `github_username` and `email_address` with your username and email addre
 1. Press the `Ctrl`, `Alt`, and `T` keys simultaneously to open Crosh.
 2. Type the following:
 ```bash
-crew install git
+apt-get install git
 git config ––global user.name “github_username”
 git config ––global user.email “email_address”
 ```

@@ -1,3 +1,3 @@
-Welcome to the scratchdit wiki!
+# Home
 
-Nothing here yet...
+Welcome to the Scratchdit wiki!
